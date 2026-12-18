@@ -7750,6 +7750,35 @@ namespace PadForge.ViewModels
                 NotifyRumbleAudioConfigChanged();
             }
         }
+        public int RumbleAudioFloor
+        {
+            get => RumbleAudioCfg?.FloorPercent ?? 10;
+            set
+            {
+                var cfg = RumbleAudioCfg;
+                if (cfg == null) return;
+                int v = Math.Clamp(value, 0, 50);
+                if (cfg.FloorPercent == v) return;
+                cfg.FloorPercent = v;
+                OnPropertyChanged(nameof(RumbleAudioFloor));
+                NotifyRumbleAudioConfigChanged();
+            }
+        }
+
+        public int RumbleAudioGamma
+        {
+            get => RumbleAudioCfg?.GammaPercent ?? 65;
+            set
+            {
+                var cfg = RumbleAudioCfg;
+                if (cfg == null) return;
+                int v = Math.Clamp(value, 20, 100);
+                if (cfg.GammaPercent == v) return;
+                cfg.GammaPercent = v;
+                OnPropertyChanged(nameof(RumbleAudioGamma));
+                NotifyRumbleAudioConfigChanged();
+            }
+        }
 
         /// <summary>Active render endpoints for the output picker. Reuses
         /// the mirror-source option shape (Id "" = system default).</summary>
@@ -7825,6 +7854,8 @@ namespace PadForge.ViewModels
             OnPropertyChanged(nameof(RumbleAudioEndpointId));
             OnPropertyChanged(nameof(RumbleAudioChannelMode));
             OnPropertyChanged(nameof(RumbleAudioMasterGain));
+            OnPropertyChanged(nameof(RumbleAudioFloor));
+            OnPropertyChanged(nameof(RumbleAudioGamma));
             OnPropertyChanged(nameof(RumbleAudioTabVisible));
         }
 
