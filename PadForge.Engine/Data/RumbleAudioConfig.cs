@@ -34,6 +34,8 @@ namespace PadForge.Engine.Data
         /// gain. Conservative default keeps headroom for the four-voice
         /// sum ahead of the renderer's limiter.</summary>
         [XmlAttribute] public int MasterGainPercent { get; set; } = 50;
+        [XmlAttribute] public int FloorPercent { get; set; } = 10;
+        [XmlAttribute] public int GammaPercent { get; set; } = 65;
 
         /// <summary>Speaker placement: "" = mono (every voice to all
         /// channels), "Stereo" = controller stereo (low + left trigger
@@ -94,6 +96,8 @@ namespace PadForge.Engine.Data
                 Enabled = Enabled,
                 EndpointId = EndpointId ?? "",
                 MasterGainPercent = MasterGainPercent,
+                FloorPercent = FloorPercent,
+                GammaPercent = GammaPercent,
                 ChannelMode = ChannelMode ?? "",
             };
             if (Voices != null)
@@ -102,7 +106,6 @@ namespace PadForge.Engine.Data
                         copy.Voices.Add(v.Clone());
             return copy;
         }
-    }
 
     /// <summary>One sine voice of the rumble-to-audio config, keyed by
     /// its inbound feedback source descriptor.</summary>
