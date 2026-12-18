@@ -8637,6 +8637,33 @@
                                         <ui:Button Command="{Binding ResetRumbleAudioMasterGainCommand}" Style="{StaticResource ResetButton}"
                                                 ToolTip="{Binding Pad_RumbleAudio_ResetMasterGain, Source={x:Static strings:Strings.Instance}}"/>
                                     </controls:SettingRow>
+                                    <!-- Start Floor row -->
+                                    <controls:SettingRow MinHeight="44">
+                                        <TextBlock Text="Порог старта (Floor)"
+                                                   Style="{StaticResource DzLabel}"
+                                                   ToolTip="Минимальный стартовый импульс (0–50%) для преодоления инерции катушки шейкера"/>
+                                        <Slider Value="{Binding RumbleAudioFloor, Mode=TwoWay}" Minimum="0" Maximum="50"
+                                                Style="{StaticResource DzSlider}" TickFrequency="1"
+                                                IsEnabled="{Binding DataContext.RumbleAudioEnabled, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"/>
+                                        <TextBox Text="{Binding RumbleAudioFloor, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                                 Style="{StaticResource DzValueEdit}"
+                                                 IsEnabled="{Binding DataContext.RumbleAudioEnabled, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"/>
+                                        <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
+                                    </controls:SettingRow>
+
+                                    <!-- Response Curve Gamma row -->
+                                    <controls:SettingRow MinHeight="44">
+                                        <TextBlock Text="Кривая отклика (Gamma)"
+                                                   Style="{StaticResource DzLabel}"
+                                                   ToolTip="Степень кривой (20–100%): меньше = сильнее мелкая вибрация, 100% = линейно"/>
+                                        <Slider Value="{Binding RumbleAudioGamma, Mode=TwoWay}" Minimum="20" Maximum="100"
+                                                Style="{StaticResource DzSlider}" TickFrequency="1"
+                                                IsEnabled="{Binding DataContext.RumbleAudioEnabled, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"/>
+                                        <TextBox Text="{Binding RumbleAudioGamma, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                                 Style="{StaticResource DzValueEdit}"
+                                                 IsEnabled="{Binding DataContext.RumbleAudioEnabled, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"/>
+                                        <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
+                                    </controls:SettingRow>
 
                                     <!-- The four fixed tones (low, high, trigger left, trigger
                                          right), as the board draws one: the tone's row is its
