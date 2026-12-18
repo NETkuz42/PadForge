@@ -55,7 +55,7 @@ namespace PadForge.Common.Input
         /// loud while the composite clamp only engages on genuine
         /// multi-voice peaks. Not a hardware safety limit (amp gain and
         /// transducer impedance dominate); the user's gains sit upstream.</summary>
-        private const float Headroom = 0.25f;
+        private const float Headroom = 0.50f;
 
         /// <summary>Envelope floor under which a voice renders exact zero.</summary>
         private const float SilenceEpsilon = 1e-4f;
@@ -133,7 +133,13 @@ namespace PadForge.Common.Input
                 {
                     long pack = RumbleAudioService.ReadPack(vc.Slot);
                     if (pack != 0 && nowMs - RumbleAudioService.ReadLastPublishMs(vc.Slot) <= WatchdogMs)
-                        target = LfeOutputState.Voice(pack, vc.VoiceIndex) / 65535f * vc.Gain;
+                    {
+                        float raw = LfeOutputState.Voice(pack, vc.VoiceIndex) / 65535f;
+                        float shaped = raw > 0.002f
+                            ? 0.25f + 0.75f * MathF.Pow(raw, 0.4f)
+                            : 0f;
+                        target = shaped * vc.Gain;
+                    }
 
                     // Test lane (UI test tone / sweep): mixed as extra
                     // target amplitude, never through the published packs,
