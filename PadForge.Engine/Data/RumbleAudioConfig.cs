@@ -106,6 +106,7 @@ namespace PadForge.Engine.Data
                         copy.Voices.Add(v.Clone());
             return copy;
         }
+    }
 
     /// <summary>One sine voice of the rumble-to-audio config, keyed by
     /// its inbound feedback source descriptor.</summary>
