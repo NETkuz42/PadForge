@@ -408,6 +408,8 @@ namespace PadForge.Common.Input
                         VoiceIndex = voice,
                         FrequencyHz = freq,
                         Gain = Math.Clamp(gainPct, 0, 100) / 100f * master,
+                        Floor = Math.Clamp(cfg.FloorPercent, 0, 50) / 100f,
+                        Gamma = Math.Clamp(cfg.GammaPercent, 20, 100) / 100f,
                         ToLeft = toLeft,
                         ToRight = toRight,
                     });
