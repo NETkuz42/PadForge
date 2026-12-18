@@ -78,6 +78,8 @@ namespace PadForge.Common.Input
             public int VoiceIndex;        // LfeOutputState voice 0..3
             public int FrequencyHz;       // clamped 20..120 by the builder
             public float Gain;            // voiceGain * masterGain, linear 0..1
+            public float Floor = 0.10f;   // minimum start impulse (0..0.5)
+            public float Gamma = 0.65f;   // response curve exponent (0.2..1.0)
             public bool ToLeft;
             public bool ToRight;
             public float Envelope;        // render-thread only
@@ -136,7 +138,7 @@ namespace PadForge.Common.Input
                     {
                         float raw = LfeOutputState.Voice(pack, vc.VoiceIndex) / 65535f;
                         float shaped = raw > 0.002f
-                            ? 0.25f + 0.75f * MathF.Pow(raw, 0.4f)
+                            ? vc.Floor + (1f - vc.Floor) * MathF.Pow(raw, vc.Gamma)
                             : 0f;
                         target = shaped * vc.Gain;
                     }
