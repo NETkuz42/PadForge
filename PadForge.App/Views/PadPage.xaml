@@ -8619,6 +8619,8 @@
                                                   ToolTip="{Binding Pad_RumbleAudio_ChannelMode_Tooltip, Source={x:Static strings:Strings.Instance}}" IsEnabled="{Binding DataContext.RumbleAudioEnabled, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}">
                                             <ComboBoxItem Content="{Binding Pad_RumbleAudio_Mode_Mono, Source={x:Static strings:Strings.Instance}}" Tag=""/>
                                             <ComboBoxItem Content="{Binding Pad_RumbleAudio_Mode_Stereo, Source={x:Static strings:Strings.Instance}}" Tag="Stereo"/>
+                                            <ComboBoxItem Content="Только левый (Left)" Tag="Left"/>
+                                            <ComboBoxItem Content="Только правый (Right)" Tag="Right"/>
                                         </ComboBox>
                                         <ui:Button Command="{Binding ResetRumbleAudioChannelModeCommand}" Style="{StaticResource ResetButton}"
                                                 ToolTip="{Binding Pad_RumbleAudio_ResetChannelMode, Source={x:Static strings:Strings.Instance}}"/>
