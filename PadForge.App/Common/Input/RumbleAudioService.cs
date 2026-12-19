@@ -386,7 +386,10 @@ namespace PadForge.Common.Input
                     wanted[resolvedId] = entry;
                 }
 
-                bool stereo = string.Equals(cfg.ChannelMode, "Stereo", StringComparison.OrdinalIgnoreCase);
+                string chMode = cfg.ChannelMode ?? string.Empty;
+                bool stereo = string.Equals(chMode, "Stereo", StringComparison.OrdinalIgnoreCase);
+                bool leftOnly = string.Equals(chMode, "Left", StringComparison.OrdinalIgnoreCase);
+                bool rightOnly = string.Equals(chMode, "Right", StringComparison.OrdinalIgnoreCase);
                 float master = Math.Clamp(cfg.MasterGainPercent, 0, 100) / 100f;
                 for (int voice = 0; voice < 4; voice++)
                 {
@@ -397,11 +400,8 @@ namespace PadForge.Common.Input
                     int gainPct = authored?.GainPercent ?? 100;
                     if (!enabled || gainPct <= 0 || master <= 0f) continue;
                     freq = Math.Clamp(freq, RumbleAudioConfig.MinFrequencyHz, RumbleAudioConfig.MaxFrequencyHz);
-                    // Controller stereo: low + left trigger on the left
-                    // channel, high + right trigger on the right. Mono:
-                    // every voice on both.
-                    bool toLeft = !stereo || voice == 0 || voice == 2;
-                    bool toRight = !stereo || voice == 1 || voice == 3;
+                    bool toLeft = leftOnly || (!rightOnly && (!stereo || voice == 0 || voice == 2));
+                    bool toRight = rightOnly || (!leftOnly && (!stereo || voice == 1 || voice == 3));
                     entry.Voices.Add(new RumbleAudioSampleProvider.Voice
                     {
                         Slot = slot,
