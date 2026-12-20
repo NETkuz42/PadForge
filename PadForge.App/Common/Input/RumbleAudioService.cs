@@ -387,10 +387,14 @@ namespace PadForge.Common.Input
                 }
 
                 string chMode = cfg.ChannelMode ?? string.Empty;
-                bool stereo = string.Equals(chMode, "Stereo", StringComparison.OrdinalIgnoreCase);
-                bool leftOnly = string.Equals(chMode, "Left", StringComparison.OrdinalIgnoreCase);
-                bool rightOnly = string.Equals(chMode, "Right", StringComparison.OrdinalIgnoreCase);
+                bool stereo = string.Equals(cfg.ChannelMode, "Stereo", StringComparison.OrdinalIgnoreCase);
                 float master = Math.Clamp(cfg.MasterGainPercent, 0, 100) / 100f;
+                int bal = Math.Clamp(cfg.BalancePercent, -100, 100);
+                float leftGain = bal > 0 ? (100 - bal) / 100f : 1f;
+                float rightGain = bal < 0 ? (100 + bal) / 100f : 1f;
+                int hrPct = cfg.HeadroomPercent is 25 or 50 or 100 ? cfg.HeadroomPercent : 50;
+                float headroom = hrPct / 100f;
+
                 for (int voice = 0; voice < 4; voice++)
                 {
                     string source = RumbleAudioConfig.SourceOrder[voice];
@@ -400,8 +404,8 @@ namespace PadForge.Common.Input
                     int gainPct = authored?.GainPercent ?? 100;
                     if (!enabled || gainPct <= 0 || master <= 0f) continue;
                     freq = Math.Clamp(freq, RumbleAudioConfig.MinFrequencyHz, RumbleAudioConfig.MaxFrequencyHz);
-                    bool toLeft = leftOnly || (!rightOnly && (!stereo || voice == 0 || voice == 2));
-                    bool toRight = rightOnly || (!leftOnly && (!stereo || voice == 1 || voice == 3));
+                    bool toLeft = !stereo || voice == 0 || voice == 2;
+                    bool toRight = !stereo || voice == 1 || voice == 3;
                     entry.Voices.Add(new RumbleAudioSampleProvider.Voice
                     {
                         Slot = slot,
@@ -410,11 +414,13 @@ namespace PadForge.Common.Input
                         Gain = Math.Clamp(gainPct, 0, 100) / 100f * master,
                         Floor = Math.Clamp(cfg.FloorPercent, 0, 50) / 100f,
                         Gamma = Math.Clamp(cfg.GammaPercent, 20, 100) / 100f,
+                        LeftGain = leftGain,
+                        RightGain = rightGain,
+                        Headroom = headroom,
                         ToLeft = toLeft,
                         ToRight = toRight,
                     });
                 }
-            }
 
             // 3. Diff against live players: retire, retarget, create.
             // WASAPI activation (BuildPlayer) and the fade-out sleep both
