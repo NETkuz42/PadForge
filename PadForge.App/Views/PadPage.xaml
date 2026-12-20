@@ -8619,11 +8619,39 @@
                                                   ToolTip="{Binding Pad_RumbleAudio_ChannelMode_Tooltip, Source={x:Static strings:Strings.Instance}}" IsEnabled="{Binding DataContext.RumbleAudioEnabled, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}">
                                             <ComboBoxItem Content="{Binding Pad_RumbleAudio_Mode_Mono, Source={x:Static strings:Strings.Instance}}" Tag=""/>
                                             <ComboBoxItem Content="{Binding Pad_RumbleAudio_Mode_Stereo, Source={x:Static strings:Strings.Instance}}" Tag="Stereo"/>
-                                            <ComboBoxItem Content="Только левый (Left)" Tag="Left"/>
-                                            <ComboBoxItem Content="Только правый (Right)" Tag="Right"/>
                                         </ComboBox>
                                         <ui:Button Command="{Binding ResetRumbleAudioChannelModeCommand}" Style="{StaticResource ResetButton}"
                                                 ToolTip="{Binding Pad_RumbleAudio_ResetChannelMode, Source={x:Static strings:Strings.Instance}}"/>
+                                    </controls:SettingRow>
+
+                                    <!-- Channel Balance row -->
+                                    <controls:SettingRow MinHeight="44">
+                                        <TextBlock Text="Баланс (L / R)"
+                                                   Style="{StaticResource DzLabel}"
+                                                   ToolTip="Баланс каналов (-100% = только левый, 0% = центр, +100% = только правый)"/>
+                                        <Slider Value="{Binding RumbleAudioBalance, Mode=TwoWay}" Minimum="-100" Maximum="100"
+                                                Style="{StaticResource DzSlider}" TickFrequency="1"
+                                                IsEnabled="{Binding DataContext.RumbleAudioEnabled, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"/>
+                                        <TextBox Text="{Binding RumbleAudioBalance, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                                 Style="{StaticResource DzValueEdit}"
+                                                 IsEnabled="{Binding DataContext.RumbleAudioEnabled, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"/>
+                                        <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
+                                    </controls:SettingRow>
+
+                                    <!-- Headroom Mode row -->
+                                    <controls:SettingRow MinHeight="44">
+                                        <TextBlock Text="Запас мощности (Headroom)"
+                                                   Style="{StaticResource DzLabel}"
+                                                   ToolTip="Делитель амплитуды перед лимитером: 25% (-12 дБ) = стандарт на 4 мотора; 50% (-6 дБ) = для 2 моторов; 100% (0 дБ) = максимум на 1 мотор"/>
+                                        <ComboBox SelectedValuePath="Tag"
+                                                  SelectedValue="{Binding RumbleAudioHeadroom, Mode=TwoWay}"
+                                                  MinWidth="180"
+                                                  ToolTip="Делитель амплитуды перед лимитером: 25% (-12 дБ) = стандарт на 4 мотора; 50% (-6 дБ) = для 2 моторов; 100% (0 дБ) = максимум на 1 мотор"
+                                                  IsEnabled="{Binding DataContext.RumbleAudioEnabled, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}">
+                                            <ComboBoxItem Content="4 мотора (25% / -12 дБ)" Tag="25"/>
+                                            <ComboBoxItem Content="2 мотора (50% / -6 дБ)" Tag="50"/>
+                                            <ComboBoxItem Content="1 мотор (100% / 0 дБ)" Tag="100"/>
+                                        </ComboBox>
                                     </controls:SettingRow>
 
                                     <!-- Master Gain row -->
@@ -8639,11 +8667,12 @@
                                         <ui:Button Command="{Binding ResetRumbleAudioMasterGainCommand}" Style="{StaticResource ResetButton}"
                                                 ToolTip="{Binding Pad_RumbleAudio_ResetMasterGain, Source={x:Static strings:Strings.Instance}}"/>
                                     </controls:SettingRow>
+
                                     <!-- Start Floor row -->
                                     <controls:SettingRow MinHeight="44">
                                         <TextBlock Text="Порог старта (Floor)"
                                                    Style="{StaticResource DzLabel}"
-                                                   ToolTip="Минимальный стартовый импульс (0–50%) для преодоления инерции катушки шейкера"/>
+                                                   ToolTip="Минимальный стартовый импульс (0–50%) для преодоления инерции катушки. Справка в дБ: 1% = -40 dB | 3% = -30 dB | 5% = -26 dB | 10% = -20 dB | 15% = -16.5 dB | 20% = -14 dB | 25% = -12 dB | 50% = -6 dB"/>
                                         <Slider Value="{Binding RumbleAudioFloor, Mode=TwoWay}" Minimum="0" Maximum="50"
                                                 Style="{StaticResource DzSlider}" TickFrequency="1"
                                                 IsEnabled="{Binding DataContext.RumbleAudioEnabled, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"/>
