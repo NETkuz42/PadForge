@@ -50,13 +50,6 @@ namespace PadForge.Common.Input
         /// clicks, not to shape the game's dynamics.)</summary>
         private const float EnvAlpha = 1f / (0.005f * Rate);
 
-        /// <summary>Fixed headroom ahead of the clamp. Four voices at full
-        /// scale sum to 4.0; 0.25 headroom keeps the single-voice default
-        /// loud while the composite clamp only engages on genuine
-        /// multi-voice peaks. Not a hardware safety limit (amp gain and
-        /// transducer impedance dominate); the user's gains sit upstream.</summary>
-        private const float Headroom = 0.50f;
-
         /// <summary>Envelope floor under which a voice renders exact zero.</summary>
         private const float SilenceEpsilon = 1e-4f;
 
@@ -80,6 +73,9 @@ namespace PadForge.Common.Input
             public float Gain;            // voiceGain * masterGain, linear 0..1
             public float Floor = 0.10f;   // minimum start impulse (0..0.5)
             public float Gamma = 0.65f;   // response curve exponent (0.2..1.0)
+            public float LeftGain = 1f;   // channel balance multiplier (0..1)
+            public float RightGain = 1f;  // channel balance multiplier (0..1)
+            public float Headroom = 0.50f; // headroom multiplier (0.25 / 0.50 / 1.00)
             public bool ToLeft;
             public bool ToRight;
             public float Envelope;        // render-thread only
@@ -204,9 +200,7 @@ namespace PadForge.Common.Input
 
                 _sampleClock = _sampleClock + 1 == Rate ? 0 : _sampleClock + 1;
 
-                // Fixed headroom, then clamp the actual composite sample.
-                left *= Headroom;
-                right *= Headroom;
+                // Clamp the actual composite sample.
                 if (left > 1f) left = 1f; else if (left < -1f) left = -1f;
                 if (right > 1f) right = 1f; else if (right < -1f) right = -1f;
 
