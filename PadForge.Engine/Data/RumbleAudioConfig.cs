@@ -36,6 +36,8 @@ namespace PadForge.Engine.Data
         [XmlAttribute] public int MasterGainPercent { get; set; } = 50;
         [XmlAttribute] public int FloorPercent { get; set; } = 10;
         [XmlAttribute] public int GammaPercent { get; set; } = 65;
+        [XmlAttribute] public int BalancePercent { get; set; } = 0;
+        [XmlAttribute] public int HeadroomPercent { get; set; } = 50;
 
         /// <summary>Speaker placement: "" = mono (every voice to all
         /// channels), "Stereo" = controller stereo (low + left trigger
@@ -98,6 +100,8 @@ namespace PadForge.Engine.Data
                 MasterGainPercent = MasterGainPercent,
                 FloorPercent = FloorPercent,
                 GammaPercent = GammaPercent,
+                BalancePercent = BalancePercent,
+                HeadroomPercent = HeadroomPercent,
                 ChannelMode = ChannelMode ?? "",
             };
             if (Voices != null)
