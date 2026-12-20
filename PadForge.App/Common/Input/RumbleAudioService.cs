@@ -421,7 +421,7 @@ namespace PadForge.Common.Input
                         ToRight = toRight,
                     });
                 }
-
+            }
             // 3. Diff against live players: retire, retarget, create.
             // WASAPI activation (BuildPlayer) and the fade-out sleep both
             // run OUTSIDE _lock (audit: holding the lock across activation
