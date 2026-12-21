@@ -34,10 +34,10 @@ namespace PadForge.Engine.Data
         /// gain. Conservative default keeps headroom for the four-voice
         /// sum ahead of the renderer's limiter.</summary>
         [XmlAttribute] public int MasterGainPercent { get; set; } = 50;
-        [XmlAttribute] public int FloorPercent { get; set; } = 10;
-        [XmlAttribute] public int GammaPercent { get; set; } = 65;
+        [XmlAttribute] public int FloorPercent { get; set; } = 0;
+        [XmlAttribute] public int GammaPercent { get; set; } = 100;
         [XmlAttribute] public int BalancePercent { get; set; } = 0;
-        [XmlAttribute] public int HeadroomPercent { get; set; } = 50;
+        [XmlAttribute] public int HeadroomPercent { get; set; } = 25;
 
         /// <summary>Speaker placement: "" = mono (every voice to all
         /// channels), "Stereo" = controller stereo (low + left trigger
