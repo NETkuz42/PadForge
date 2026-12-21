@@ -71,11 +71,11 @@ namespace PadForge.Common.Input
             public int VoiceIndex;        // LfeOutputState voice 0..3
             public int FrequencyHz;       // clamped 20..120 by the builder
             public float Gain;            // voiceGain * masterGain, linear 0..1
-            public float Floor = 0.10f;   // minimum start impulse (0..0.5)
-            public float Gamma = 0.65f;   // response curve exponent (0.2..1.0)
+            public float Floor = 0f;   // minimum start impulse (0..0.5)
+            public float Gamma = 1f;   // response curve exponent (0.2..1.0)
             public float LeftGain = 1f;   // channel balance multiplier (0..1)
             public float RightGain = 1f;  // channel balance multiplier (0..1)
-            public float Headroom = 0.50f; // headroom multiplier (0.25 / 0.50 / 1.00)
+            public float Headroom = 0.25f; // headroom multiplier (0.25 / 0.50 / 1.00)
             public bool ToLeft;
             public bool ToRight;
             public float Envelope;        // render-thread only
