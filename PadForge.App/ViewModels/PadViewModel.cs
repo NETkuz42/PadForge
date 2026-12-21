@@ -7752,7 +7752,7 @@ namespace PadForge.ViewModels
         }
         public int RumbleAudioFloor
         {
-            get => RumbleAudioCfg?.FloorPercent ?? 10;
+            get => RumbleAudioCfg?.FloorPercent ?? 0;
             set
             {
                 var cfg = RumbleAudioCfg;
@@ -7767,7 +7767,7 @@ namespace PadForge.ViewModels
 
         public int RumbleAudioGamma
         {
-            get => RumbleAudioCfg?.GammaPercent ?? 65;
+            get => RumbleAudioCfg?.GammaPercent ?? 100;
             set
             {
                 var cfg = RumbleAudioCfg;
@@ -7796,12 +7796,12 @@ namespace PadForge.ViewModels
 
         public string RumbleAudioHeadroom
         {
-            get => (RumbleAudioCfg?.HeadroomPercent ?? 50).ToString();
+            get => (RumbleAudioCfg?.HeadroomPercent ?? 25).ToString();
             set
             {
                 var cfg = RumbleAudioCfg;
                 if (cfg == null || !int.TryParse(value, out int v)) return;
-                if (v is not (25 or 50 or 100)) v = 50;
+                if (v is not (25 or 50 or 100)) v = 25;
                 if (cfg.HeadroomPercent == v) return;
                 cfg.HeadroomPercent = v;
                 OnPropertyChanged(nameof(RumbleAudioHeadroom));
