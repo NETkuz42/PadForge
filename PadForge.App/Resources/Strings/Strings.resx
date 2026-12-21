@@ -7275,4 +7275,16 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Hidden</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Remove Devices</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} devices will be removed from the device list and their saved settings forgotten.</value></data>
+  <!-- ═══ Bass Shakers Shaping & Balance ═══ -->
+  <data name="Pad_RumbleAudio_Balance" xml:space="preserve"><value>Channel Balance (L / R)</value></data>
+  <data name="Pad_RumbleAudio_Balance_Tooltip" xml:space="preserve"><value>Shifts vibration between left and right channels: -100% = left only, 0% = equal on both, +100% = right only.</value></data>
+  <data name="Pad_RumbleAudio_Headroom" xml:space="preserve"><value>Multi-Motor Headroom</value></data>
+  <data name="Pad_RumbleAudio_Headroom_Tooltip" xml:space="preserve"><value>By default, PadForge divides power across 4 motors (2 main + 2 triggers), making 1–2 motors feel weak. Choose "2 motors" for standard controllers or "1 motor" for maximum punch (peaks remain safely limited).</value></data>
+  <data name="Pad_RumbleAudio_Headroom_4Motors" xml:space="preserve"><value>4 motors (25% — default, prevents clipping)</value></data>
+  <data name="Pad_RumbleAudio_Headroom_2Motors" xml:space="preserve"><value>2 motors (50% — twice as strong for standard rumble)</value></data>
+  <data name="Pad_RumbleAudio_Headroom_1Motor" xml:space="preserve"><value>1 motor (100% — maximum single-motor punch)</value></data>
+  <data name="Pad_RumbleAudio_Floor" xml:space="preserve"><value>Minimum Kick (Floor)</value></data>
+  <data name="Pad_RumbleAudio_Floor_Tooltip" xml:space="preserve"><value>Starting strength (0–50%) applied to even the lightest in-game rumble. Helps heavy bass shakers overcome inertia on subtle road textures. Reference: 1% = -40 dB | 5% = -26 dB | 10% = -20 dB | 20% = -14 dB | 50% = -6 dB.</value></data>
+  <data name="Pad_RumbleAudio_Gamma" xml:space="preserve"><value>Low-Rumble Boost (Gamma)</value></data>
+  <data name="Pad_RumbleAudio_Gamma_Tooltip" xml:space="preserve"><value>Boosts subtle and medium effects without making heavy explosions louder. 100% = linear (original); lower values (e.g., 65%) make road texture, tires, and gunfire feel stronger.</value></data>
 </root>
