@@ -8644,9 +8644,8 @@
                                                    Style="{StaticResource DzLabel}"
                                                    ToolTip="Делитель амплитуды перед лимитером: 25% (-12 дБ) = стандарт на 4 мотора; 50% (-6 дБ) = для 2 моторов; 100% (0 дБ) = максимум на 1 мотор"/>
                                         <ComboBox SelectedValuePath="Tag"
-                                                  SelectedValue="{Binding RumbleAudioHeadroom, Mode=TwoWay}"
+                                                  SelectedValue="{Binding RumbleAudioHeadroom, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                                   MinWidth="180"
-                                                  ToolTip="Делитель амплитуды перед лимитером: 25% (-12 дБ) = стандарт на 4 мотора; 50% (-6 дБ) = для 2 моторов; 100% (0 дБ) = максимум на 1 мотор"
                                                   IsEnabled="{Binding DataContext.RumbleAudioEnabled, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}">
                                             <ComboBoxItem Content="4 мотора (25% / -12 дБ)" Tag="25"/>
                                             <ComboBoxItem Content="2 мотора (50% / -6 дБ)" Tag="50"/>
