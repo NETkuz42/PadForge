@@ -8626,9 +8626,9 @@
 
                                     <!-- Channel Balance row -->
                                     <controls:SettingRow MinHeight="44">
-                                        <TextBlock Text="Баланс (L / R)"
+                                        <TextBlock Text="{Binding Pad_RumbleAudio_Balance, Source={x:Static strings:Strings.Instance}}"
                                                    Style="{StaticResource DzLabel}"
-                                                   ToolTip="Баланс каналов (-100% = только левый, 0% = центр, +100% = только правый)"/>
+                                                   ToolTip="{Binding Pad_RumbleAudio_Balance_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
                                         <Slider Value="{Binding RumbleAudioBalance, Mode=TwoWay}" Minimum="-100" Maximum="100"
                                                 Style="{StaticResource DzSlider}" TickFrequency="1"
                                                 IsEnabled="{Binding DataContext.RumbleAudioEnabled, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"/>
@@ -8640,16 +8640,17 @@
 
                                     <!-- Headroom Mode row -->
                                     <controls:SettingRow MinHeight="44">
-                                        <TextBlock Text="Запас мощности (Headroom)"
+                                        <TextBlock Text="{Binding Pad_RumbleAudio_Headroom, Source={x:Static strings:Strings.Instance}}"
                                                    Style="{StaticResource DzLabel}"
-                                                   ToolTip="Делитель амплитуды перед лимитером: 25% (-12 дБ) = стандарт на 4 мотора; 50% (-6 дБ) = для 2 моторов; 100% (0 дБ) = максимум на 1 мотор"/>
+                                                   ToolTip="{Binding Pad_RumbleAudio_Headroom_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
                                         <ComboBox SelectedValuePath="Tag"
                                                   SelectedValue="{Binding RumbleAudioHeadroom, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                                   MinWidth="180"
+                                                  ToolTip="{Binding Pad_RumbleAudio_Headroom_Tooltip, Source={x:Static strings:Strings.Instance}}"
                                                   IsEnabled="{Binding DataContext.RumbleAudioEnabled, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}">
-                                            <ComboBoxItem Content="4 мотора (25% / -12 дБ)" Tag="25"/>
-                                            <ComboBoxItem Content="2 мотора (50% / -6 дБ)" Tag="50"/>
-                                            <ComboBoxItem Content="1 мотор (100% / 0 дБ)" Tag="100"/>
+                                            <ComboBoxItem Content="{Binding Pad_RumbleAudio_Headroom_4Motors, Source={x:Static strings:Strings.Instance}}" Tag="25"/>
+                                            <ComboBoxItem Content="{Binding Pad_RumbleAudio_Headroom_2Motors, Source={x:Static strings:Strings.Instance}}" Tag="50"/>
+                                            <ComboBoxItem Content="{Binding Pad_RumbleAudio_Headroom_1Motor, Source={x:Static strings:Strings.Instance}}" Tag="100"/>
                                         </ComboBox>
                                     </controls:SettingRow>
 
@@ -8669,9 +8670,9 @@
 
                                     <!-- Start Floor row -->
                                     <controls:SettingRow MinHeight="44">
-                                        <TextBlock Text="Порог старта (Floor)"
+                                        <TextBlock Text="{Binding Pad_RumbleAudio_Floor, Source={x:Static strings:Strings.Instance}}"
                                                    Style="{StaticResource DzLabel}"
-                                                   ToolTip="Минимальный стартовый импульс (0–50%) для преодоления инерции катушки. Справка в дБ: 1% = -40 dB | 3% = -30 dB | 5% = -26 dB | 10% = -20 dB | 15% = -16.5 dB | 20% = -14 dB | 25% = -12 dB | 50% = -6 dB"/>
+                                                   ToolTip="{Binding Pad_RumbleAudio_Floor_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
                                         <Slider Value="{Binding RumbleAudioFloor, Mode=TwoWay}" Minimum="0" Maximum="50"
                                                 Style="{StaticResource DzSlider}" TickFrequency="1"
                                                 IsEnabled="{Binding DataContext.RumbleAudioEnabled, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"/>
@@ -8683,9 +8684,9 @@
 
                                     <!-- Response Curve Gamma row -->
                                     <controls:SettingRow MinHeight="44">
-                                        <TextBlock Text="Кривая отклика (Gamma)"
+                                        <TextBlock Text="{Binding Pad_RumbleAudio_Gamma, Source={x:Static strings:Strings.Instance}}"
                                                    Style="{StaticResource DzLabel}"
-                                                   ToolTip="Степень кривой (20–100%): меньше = сильнее мелкая вибрация, 100% = линейно"/>
+                                                   ToolTip="{Binding Pad_RumbleAudio_Gamma_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
                                         <Slider Value="{Binding RumbleAudioGamma, Mode=TwoWay}" Minimum="20" Maximum="100"
                                                 Style="{StaticResource DzSlider}" TickFrequency="1"
                                                 IsEnabled="{Binding DataContext.RumbleAudioEnabled, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"/>
