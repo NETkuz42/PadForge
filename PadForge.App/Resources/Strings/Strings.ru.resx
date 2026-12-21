@@ -7249,4 +7249,16 @@ PadForge не смог записать подробности в crash.log ря
   <data name="Import_Tr_DsxMotionAxes" xml:space="preserve"><value>DSX не публикует, в какую сторону поворачиваются его оси движения. PadForge читает X как тангаж, Y как рыскание и Z как крен, то есть собственные оси DualSense.</value></data>
   <data name="Import_Tr_DsxHaptics" xml:space="preserve"><value>PadForge воспроизводит тактильную отдачу DualSense из игры на собственных приводах контроллера, когда может, а когда не может, в виде вибрации.</value></data>
   <data name="Import_Tr_AppSetting" xml:space="preserve"><value>PadForge хранит {0} в настройках приложения, вне любого профиля.</value></data>
+  <!-- ═══ Басс-шейкеры: кривая отклика и баланс ═══ -->
+  <data name="Pad_RumbleAudio_Balance" xml:space="preserve"><value>Баланс (Левый / Правый)</value></data>
+  <data name="Pad_RumbleAudio_Balance_Tooltip" xml:space="preserve"><value>Распределяет вибрацию между левым и правым каналами: -100% — только левый, 0% — поровну на оба, +100% — только правый.</value></data>
+  <data name="Pad_RumbleAudio_Headroom" xml:space="preserve"><value>Мощность по числу моторов</value></data>
+  <data name="Pad_RumbleAudio_Headroom_Tooltip" xml:space="preserve"><value>По умолчанию PadForge делит мощность на 4 мотора (2 основных + 2 триггера), из-за чего 1–2 мотора работают вполсилы. Выберите «2 мотора» для обычного геймпада или «1 мотор» для максимума (пики всё равно защищены от перегруза).</value></data>
+  <data name="Pad_RumbleAudio_Headroom_4Motors" xml:space="preserve"><value>4 мотора (25% — стандарт, без перегруза)</value></data>
+  <data name="Pad_RumbleAudio_Headroom_2Motors" xml:space="preserve"><value>2 мотора (50% — вдвое мощнее для геймпадов без триггеров)</value></data>
+  <data name="Pad_RumbleAudio_Headroom_1Motor" xml:space="preserve"><value>1 мотор (100% — максимальная сила одиночного удара)</value></data>
+  <data name="Pad_RumbleAudio_Floor" xml:space="preserve"><value>Минимальный толчок (Floor)</value></data>
+  <data name="Pad_RumbleAudio_Floor_Tooltip" xml:space="preserve"><value>Начальная сила (0–50%), с которой шейкеры включаются даже при самой слабой вибрации в игре. Помогает «раскачать» тяжелый шейкер на мелкой дороге и разметке. Справка: 1% = -40 дБ | 5% = -26 дБ | 10% = -20 дБ | 20% = -14 дБ | 50% = -6 дБ.</value></data>
+  <data name="Pad_RumbleAudio_Gamma" xml:space="preserve"><value>Усиление слабой вибрации (Gamma)</value></data>
+  <data name="Pad_RumbleAudio_Gamma_Tooltip" xml:space="preserve"><value>Делает слабые и средние эффекты заметнее, не увеличивая максимальные взрывы. 100% — как в оригинале; меньше (например, 65%) — сильнее чувствуются дорога, шины и выстрелы.</value></data>
 </root>
