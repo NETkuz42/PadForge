@@ -392,7 +392,7 @@ namespace PadForge.Common.Input
                 int bal = Math.Clamp(cfg.BalancePercent, -100, 100);
                 float leftGain = bal > 0 ? (100 - bal) / 100f : 1f;
                 float rightGain = bal < 0 ? (100 + bal) / 100f : 1f;
-                int hrPct = cfg.HeadroomPercent is 25 or 50 or 100 ? cfg.HeadroomPercent : 50;
+                int hrPct = cfg.HeadroomPercent is 25 or 50 or 100 ? cfg.HeadroomPercent : 25;
                 float headroom = hrPct / 100f;
 
                 for (int voice = 0; voice < 4; voice++)
