@@ -7030,4 +7030,15 @@ public class Strings : INotifyPropertyChanged
     public string Devices_Group_Hidden => Get("Devices_Group_Hidden");
     public string Devices_RemoveDevices => Get("Devices_RemoveDevices");
     public string Devices_RemoveDevicesConfirm_Format => Get("Devices_RemoveDevicesConfirm_Format");
+    public string Pad_RumbleAudio_Balance => Get("Pad_RumbleAudio_Balance");
+    public string Pad_RumbleAudio_Balance_Tooltip => Get("Pad_RumbleAudio_Balance_Tooltip");
+    public string Pad_RumbleAudio_Headroom => Get("Pad_RumbleAudio_Headroom");
+    public string Pad_RumbleAudio_Headroom_Tooltip => Get("Pad_RumbleAudio_Headroom_Tooltip");
+    public string Pad_RumbleAudio_Headroom_4Motors => Get("Pad_RumbleAudio_Headroom_4Motors");
+    public string Pad_RumbleAudio_Headroom_2Motors => Get("Pad_RumbleAudio_Headroom_2Motors");
+    public string Pad_RumbleAudio_Headroom_1Motor => Get("Pad_RumbleAudio_Headroom_1Motor");
+    public string Pad_RumbleAudio_Floor => Get("Pad_RumbleAudio_Floor");
+    public string Pad_RumbleAudio_Floor_Tooltip => Get("Pad_RumbleAudio_Floor_Tooltip");
+    public string Pad_RumbleAudio_Gamma => Get("Pad_RumbleAudio_Gamma");
+    public string Pad_RumbleAudio_Gamma_Tooltip => Get("Pad_RumbleAudio_Gamma_Tooltip");
 }
