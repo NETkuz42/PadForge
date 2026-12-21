@@ -193,9 +193,9 @@ namespace PadForge.Common.Input
                     vc.PhaseAcc = phase;
                     if (env == 0f) continue;
 
-                    float sample = env * (float)Math.Sin(phase);
-                    if (vc.ToLeft) left += sample;
-                    if (vc.ToRight) right += sample;
+                    float sample = env * (float)Math.Sin(phase) * vc.Headroom;
+                    if (vc.ToLeft) left += sample * vc.LeftGain;
+                    if (vc.ToRight) right += sample * vc.RightGain;
                 }
 
                 _sampleClock = _sampleClock + 1 == Rate ? 0 : _sampleClock + 1;
